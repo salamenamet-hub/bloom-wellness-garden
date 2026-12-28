@@ -1,0 +1,258 @@
+
+.selfcare-page {
+  min-height: 100vh;
+  background: #fffaf7;
+  color: #51483f;
+  font-family: Arial, sans-serif;
+  padding-bottom: 50px;
+}
+
+.selfcare-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(100, 75, 60, 0.06);
+}
+
+.selfcare-nav h2 {
+  color: #789477;
+  margin: 0;
+}
+
+.selfcare-nav-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.selfcare-nav-links button {
+  border: none;
+  background: transparent;
+  color: #665b52;
+  padding: 9px 13px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.selfcare-nav-links button:hover,
+.selfcare-nav-links button.active {
+  background: #e9f0e5;
+  color: #557653;
+}
+
+.selfcare-header {
+  text-align: center;
+  padding: 55px 20px 35px;
+}
+
+.selfcare-eyebrow {
+  color: #91a88b;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.selfcare-header h1 {
+  color: #657f61;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.selfcare-header > p:last-child {
+  color: #887d73;
+  line-height: 1.6;
+}
+
+.selfcare-content {
+  width: min(1050px, 88%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.selfcare-card {
+  background: #fff;
+  border: 1px solid #f0e9e2;
+  border-radius: 22px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(100, 75, 60, 0.05);
+}
+
+.selfcare-icon {
+  font-size: 32px;
+}
+
+.selfcare-card h2 {
+  color: #6d8968;
+  margin: 12px 0;
+}
+
+.selfcare-card p {
+  color: #887d73;
+  line-height: 1.6;
+}
+
+.breathing-circle {
+  width: 145px;
+  height: 145px;
+  margin: 28px auto 15px;
+  border-radius: 50%;
+  background: #dcebd8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #547451;
+  font-weight: bold;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(0.78);
+    background: #e5efdf;
+  }
+  50% {
+    transform: scale(1.12);
+    background: #c9dfc3;
+  }
+}
+
+.breathing-hint {
+  font-size: 13px;
+}
+
+.meditation-time {
+  color: #6d8968;
+  font-size: 48px;
+  font-weight: bold;
+  margin: 24px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.duration-options,
+.timer-buttons,
+.water-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.duration-options button,
+.selfcare-primary-button,
+.selfcare-secondary-button {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 17px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.duration-options button {
+  background: #f4f0eb;
+  color: #71675e;
+}
+
+.duration-options button.selected {
+  background: #dcebd8;
+  color: #557653;
+  font-weight: bold;
+}
+
+.duration-options button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selfcare-primary-button {
+  background: #789477;
+  color: white;
+}
+
+.selfcare-primary-button:hover {
+  background: #637f60;
+}
+
+.selfcare-primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selfcare-secondary-button {
+  background: #f3eee8;
+  color: #71675e;
+}
+
+.selfcare-secondary-button:hover {
+  background: #e9e0d7;
+}
+
+.water-count {
+  color: #6799b0;
+  font-size: 38px;
+  font-weight: bold;
+  margin: 25px 0 15px;
+}
+
+.water-count span {
+  color: #887d73;
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.water-progress {
+  height: 12px;
+  background: #eaf2f4;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.water-progress-fill {
+  height: 100%;
+  background: #8dc6d8;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.challenge-text {
+  font-size: 18px;
+  margin: 25px auto;
+  max-width: 350px;
+}
+
+.challenge-note,
+.timer-complete {
+  color: #789477 !important;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .selfcare-nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .selfcare-nav-links {
+    justify-content: center;
+  }
+
+  .selfcare-header h1 {
+    font-size: 28px;
+  }
+
+  .selfcare-content {
+    grid-template-columns: 1fr;
+  }
+
+  .selfcare-card {
+    padding: 24px 18px;
+  }
+}

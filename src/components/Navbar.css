@@ -1,0 +1,118 @@
+
+.main-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 5%;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(100, 75, 60, 0.06);
+  flex-wrap: wrap;
+}
+
+.main-navbar-logo {
+  color: #789477;
+  font-size: 25px;
+  font-weight: bold;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.main-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.main-nav-link {
+  border: none;
+  background: transparent;
+  color: #665b52;
+  padding: 9px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.main-nav-link:hover,
+.main-nav-link.active {
+  background: #e9f0e5;
+  color: #557653;
+}
+
+.navbar-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-welcome {
+  color: #789477;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar-auth-button {
+  border: 1px solid #a66b85;
+  background: white;
+  color: #a66b85;
+  padding: 9px 17px;
+  border-radius: 22px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.navbar-auth-button:hover,
+.navbar-auth-button.selected {
+  background: #f5eaf0;
+}
+
+.signup-button {
+  background: #a66b85;
+  color: white;
+}
+
+.signup-button:hover,
+.signup-button.selected {
+  background: #89536d;
+  color: white;
+}
+
+.logout-button {
+  background: #a66b85;
+  color: white;
+}
+
+.logout-button:hover {
+  background: #89536d;
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .main-navbar {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .main-navbar-links {
+    justify-content: center;
+  }
+
+  .navbar-account {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 450px) {
+  .main-navbar-links {
+    gap: 4px;
+  }
+
+  .main-nav-link {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
