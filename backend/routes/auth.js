@@ -6,7 +6,7 @@ const db = require("../db");
 
 const router = express.Router();
 
-// SIGN UP - New accounts require admin approval
+// SIGN UP
 router.post("/signup", async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -48,7 +48,7 @@ router.post("/signup", async (req, res) => {
             });
           }
 
-          console.error(err);
+          console.error("[SIGNUP] Database error:", err.message);
           return res.status(500).json({
             message: "Could not create account."
           });
@@ -61,18 +61,25 @@ router.post("/signup", async (req, res) => {
       }
     );
   } catch (error) {
-    console.error(error);
+    console.error("[SIGNUP] Error:", error.message);
     res.status(500).json({
       message: "Something went wrong."
     });
   }
 });
 
-// LOGIN
+// LOGIN WITH DIAGNOSTIC LOGS
 router.post("/login", (req, res) => {
+  console.log("[LOGIN 1] Login request received.");
+
   const { email, password } = req.body;
 
-  if (!email || !password) {
+  if (
+    typeof email !== "string" ||
+    typeof password !== "string" ||
+    !email.trim() ||
+    !password
+  ) {
     return res.status(400).json({
       message: "Please enter your email and password."
     });
@@ -80,14 +87,20 @@ router.post("/login", (req, res) => {
 
   const sql = "SELECT * FROM users WHERE email = ?";
 
+  console.log("[LOGIN 2] Starting database query.");
+
   db.query(sql, [email.trim().toLowerCase()], async (err, results) => {
     if (err) {
+      console.error("[LOGIN ERROR] Database query failed:", err.message);
       return res.status(500).json({
         message: "Login error."
       });
     }
 
+    console.log("[LOGIN 3] Database query completed.");
+
     if (results.length === 0) {
+      console.log("[LOGIN] No matching user found.");
       return res.status(401).json({
         message: "Invalid email or password."
       });
@@ -95,42 +108,63 @@ router.post("/login", (req, res) => {
 
     const user = results[0];
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    console.log("[LOGIN 4] User found. Checking password.");
 
-    if (!isMatch) {
-      return res.status(401).json({
-        message: "Invalid email or password."
-      });
-    }
+    try {
+      const isMatch = await bcrypt.compare(password, user.password);
 
-    if (user.account_status === "pending") {
-      return res.status(403).json({
-        message: "Your account is waiting for administrator approval."
-      });
-    }
+      console.log("[LOGIN 5] Password comparison completed.");
 
-    if (user.account_status === "rejected") {
-      return res.status(403).json({
-        message: "Your registration was not approved."
-      });
-    }
-
-    const token = jwt.sign(
-      { id: user.id, role: user.role },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" }
-    );
-
-    res.json({
-      message: "Login successful! 🌸",
-      token,
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role
+      if (!isMatch) {
+        return res.status(401).json({
+          message: "Invalid email or password."
+        });
       }
-    });
+
+      if (user.account_status === "pending") {
+        return res.status(403).json({
+          message: "Your account is waiting for administrator approval."
+        });
+      }
+
+      if (user.account_status === "rejected") {
+        return res.status(403).json({
+          message: "Your registration was not approved."
+        });
+      }
+
+      console.log("[LOGIN 6] Creating authentication token.");
+
+      const token = jwt.sign(
+        { id: user.id, role: user.role },
+        process.env.JWT_SECRET,
+        { expiresIn: "1d" }
+      );
+
+      console.log("[LOGIN 7] Login completed successfully.");
+
+      return res.json({
+        message: "Login successful! 🌸",
+        token,
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: user.role
+        }
+      });
+    } catch (error) {
+      console.error("[LOGIN ERROR] Password or token error:", error.message);
+
+      return res.status(500).json({
+        message: "Something went wrong during login."
+      });
+    }
+  });
+});
+
+module.exports = router;
+
   });
 });
 
