@@ -54,7 +54,7 @@ router.post("/signup", async (req, res) => {
           });
         }
 
-        res.status(201).json({
+        return res.status(201).json({
           message: "Account created! Please wait for administrator approval. 🌸",
           userId: result.insertId
         });
@@ -62,15 +62,15 @@ router.post("/signup", async (req, res) => {
     );
   } catch (error) {
     console.error("[SIGNUP] Error:", error.message);
-    res.status(500).json({
+    return res.status(500).json({
       message: "Something went wrong."
     });
   }
 });
 
-// LOGIN WITH DIAGNOSTIC LOGS
+// LOGIN
 router.post("/login", (req, res) => {
-  console.log("[LOGIN 1] Login request received.");
+  console.log("[LOGIN 1] Request received.");
 
   const { email, password } = req.body;
 
@@ -91,7 +91,7 @@ router.post("/login", (req, res) => {
 
   db.query(sql, [email.trim().toLowerCase()], async (err, results) => {
     if (err) {
-      console.error("[LOGIN ERROR] Database query failed:", err.message);
+      console.error("[LOGIN ERROR] Database:", err.message);
       return res.status(500).json({
         message: "Login error."
       });
@@ -100,7 +100,6 @@ router.post("/login", (req, res) => {
     console.log("[LOGIN 3] Database query completed.");
 
     if (results.length === 0) {
-      console.log("[LOGIN] No matching user found.");
       return res.status(401).json({
         message: "Invalid email or password."
       });
@@ -108,7 +107,7 @@ router.post("/login", (req, res) => {
 
     const user = results[0];
 
-    console.log("[LOGIN 4] User found. Checking password.");
+    console.log("[LOGIN 4] Checking password.");
 
     try {
       const isMatch = await bcrypt.compare(password, user.password);
@@ -133,7 +132,7 @@ router.post("/login", (req, res) => {
         });
       }
 
-      console.log("[LOGIN 6] Creating authentication token.");
+      console.log("[LOGIN 6] Creating token.");
 
       const token = jwt.sign(
         { id: user.id, role: user.role },
@@ -141,7 +140,7 @@ router.post("/login", (req, res) => {
         { expiresIn: "1d" }
       );
 
-      console.log("[LOGIN 7] Login completed successfully.");
+      console.log("[LOGIN 7] Login successful.");
 
       return res.json({
         message: "Login successful! 🌸",
@@ -154,15 +153,12 @@ router.post("/login", (req, res) => {
         }
       });
     } catch (error) {
-      console.error("[LOGIN ERROR] Password or token error:", error.message);
+      console.error("[LOGIN ERROR] Password/token:", error.message);
 
       return res.status(500).json({
         message: "Something went wrong during login."
       });
     }
-  });
-});
-
   });
 });
 
