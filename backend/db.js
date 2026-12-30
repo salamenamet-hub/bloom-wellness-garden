@@ -1,10 +1,10 @@
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
-  host: "localhost",
-  port: 3306,
-  user: "root",
-  password: "Salame2027O!",
+  host: "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
+  port: 4000,
+  user: "4NRuwey2egQUjjY.root",
+  password: "mBHJw4AIGJKOAM8K",
   database: "bloom_db"
 });
 
