@@ -4,7 +4,7 @@ const db = mysql.createConnection({
   host: "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
   port: 4000,
   user: "4NRuwey2egQUjjY.root",
-  password: "mBHJw4AIGJKOAM8K",
+  password: "Salame2027O",
   database: "bloom_db"
   
 const mysql = require("mysql2");
